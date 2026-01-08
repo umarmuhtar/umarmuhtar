@@ -1,0 +1,254 @@
+/* --- Setup Variabel & Reset --- */
+:root {
+    --primary: #005b50;   /* Deep Teal - Warna utama */
+    --secondary: #008f7a; /* Lighter Teal - untuk hover */
+    --accent: #d4a017;    /* Gold - untuk aksen */
+    --bg-light: #f8f9fa;  /* Background halaman */
+    --text-dark: #2d3436; /* Warna teks utama */
+    --text-muted: #636e72;/* Warna teks pendukung */
+    --white: #ffffff;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.12);
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* --- Navbar Styles --- */
+nav {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px); /* Efek kaca buram */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--secondary);
+}
+
+/* --- Hero Section Styles --- */
+.hero {
+    /* Background Gradient yang menarik */
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: var(--white);
+    padding: 6rem 2rem;
+    text-align: center;
+    /* Tambahkan pattern halus jika mau, opsional */
+    /* background-image: url('pattern.png'); */
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    color: var(--white);
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.btn-cta {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.btn-cta:hover {
+    transform: translateY(-3px);
+    background: #b88a14;
+    box-shadow: var(--shadow-md);
+}
+
+/* --- Materi Section Styles --- */
+#daftar-materi {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 { font-size: 2.5rem; }
+.section-header p { color: var(--text-muted); }
+
+/* Grid Kartu */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Desain Kartu Materi */
+.card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--secondary);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.card-content span {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.card-content h3 {
+    margin: 0.5rem 0;
+    font-size: 1.5rem;
+}
+
+.card-content p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.card-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+    text-align: right;
+    color: var(--secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* --- Content Viewer Styles (Tampilan Detail) --- */
+.hidden { display: none; }
+
+.viewer-container {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 3rem;
+    box-shadow: var(--shadow-md);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.btn-back:hover { background: #eee; color: var(--primary); }
+
+.paper-content h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+.paper-content h3 { margin-top: 2rem; font-size: 1.5rem; }
+.paper-content p, .paper-content li { margin-bottom: 1rem; color: #444; }
+.paper-content ul { margin-left: 1.5rem; }
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    background: var(--primary);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .grid-container { grid-template-columns: 1fr; }
+    .viewer-container { padding: 1.5rem; }
+}

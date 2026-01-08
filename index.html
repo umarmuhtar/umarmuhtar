@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Bahasa Indonesia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">MKBI.</div>
+            <ul>
+                <li><a href="#home" class="active">Beranda</a></li>
+                <li><a href="#daftar-materi">Materi</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Mata Kuliah Bahasa Indonesia</h1>
+            <p>Media pembelajaran daring untuk memahami kedudukan, fungsi, dan kaidah Bahasa Indonesia di perguruan tinggi.</p>
+            <a href="#daftar-materi" class="btn-cta">Mulai Belajar</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="daftar-materi">
+            <div class="section-header">
+                <h2>Daftar Pertemuan</h2>
+                <p>Silakan pilih modul pembelajaran di bawah ini sesuai jadwal.</p>
+            </div>
+
+            <div class="grid-container" id="grid-materi">
+                <article class="card" onclick="showContent(1)">
+                    <div class="card-icon">📚</div>
+                    <div class="card-content">
+                        <span>Pertemuan 1</span>
+                        <h3>Kedudukan & Fungsi Bahasa</h3>
+                        <p>Memahami peran Bahasa Indonesia sebagai bahasa nasional dan negara.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Baca Modul →</span>
+                    </div>
+                </article>
+
+                <article class="card" onclick="showContent(2)">
+                    <div class="card-icon">✍️</div>
+                    <div class="card-content">
+                        <span>Pertemuan 2</span>
+                        <h3>Ejaan Yang Disempurnakan (EYD V)</h3>
+                        <p>Pedoman terbaru penggunaan huruf, tanda baca, dan penulisan kata.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Baca Modul →</span>
+                    </div>
+                </article>
+
+                <article class="card" onclick="showContent(3)">
+                    <div class="card-icon">🗣️</div>
+                    <div class="card-content">
+                        <span>Pertemuan 3</span>
+                        <h3>Diksi dan Gaya Bahasa</h3>
+                        <p>Ketepatan pilihan kata untuk menyampaikan gagasan secara efektif.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Baca Modul →</span>
+                    </div>
+                </article>
+                
+                </div>
+
+            <div id="content-viewer" class="viewer-container hidden">
+                <button class="btn-back" onclick="hideContent()">← Kembali ke Daftar Materi</button>
+                <article id="materi-detail" class="paper-content">
+                    </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Tugas UAS Pemrograman Web Statis. Dibuat untuk tujuan pendidikan.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
